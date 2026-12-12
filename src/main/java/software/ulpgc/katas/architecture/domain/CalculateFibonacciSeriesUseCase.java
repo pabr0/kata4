@@ -15,6 +15,7 @@ public class CalculateFibonacciSeriesUseCase implements UseCase{
     @Override
     public Output execute(Input input) {
         int n = input.get("n").asInteger();
+        if (n < 0 || n > 100) throw new IllegalArgumentException("n out of range");
         Series series = fibonacci(n);
         return outputFor(series);
     }
@@ -23,7 +24,7 @@ public class CalculateFibonacciSeriesUseCase implements UseCase{
         return new Output() {
             @Override
             public String result() {
-                return serializer.serializer(series);
+                return serializer.serialize(series);
             }
         };
     }
