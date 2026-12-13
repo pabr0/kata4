@@ -24,7 +24,7 @@ public class Main {
             context.result(output.result());
         } catch (Exception e) {
             context.status(400);
-            context.redirect("error: n must be an integer between 0 and 100");
+            context.result("error: n must be an integer between 0 and 100");
         }
     }
 }
